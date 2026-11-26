@@ -36,6 +36,7 @@ Ce qui est gardé :
   - `src/main/java/hei/school/CsvExport.java`
   - `src/test/java/hei/school/GradeCalculatorTest.java` (nouveau)
   - `JOURNAL_IA.md`
+
 ### Demande C2 — Notification SMS (simulée) à la publication d'une note
 Demande client : après la publication d'une note, envoyer un SMS simulé au numéro du profil de l'étudiant, en plus de l'e-mail. L'échec de l'envoi SMS ne doit pas empêcher la publication ni l'envoi de l'e-mail.
 
@@ -64,4 +65,28 @@ Ce qui est gardé :
   - `src/main/java/hei/school/LoggingSmsSender.java` (nouveau)
   - `src/main/java/hei/school/SubmissionController.java`
   - `src/test/java/hei/school/SubmissionControllerGradeNotificationTest.java` (nouveau)
+  - `JOURNAL_IA.md`
+
+### Demande C3 — Exercices minutés
+Demande client : certains exercices deviennent minutés (durée en minutes) ; le décompte démarre à l'ouverture ; soumission après la fin refusée (HTTP 422) ; exercices sans durée inchangés ; pénalité C1 si échéance aussi ; relevé indique le temps utilisé.
+
+Ce que l'IA propose :
+- Rendre `deadline` nullable et ajouter `duration_minutes` + table `exercise_session` (started_at).
+- Endpoint `POST /exercises/{id}/start` pour démarrer le décompte.
+- Vérification d'expiration dans `submit` (422) ; `GradeCalculator` null-safe.
+- Relevé/CSV : temps utilisé pour exercices minutés.
+
+Ce qui est gardé :
+- `schema.sql`, `Exercise.java`, `ExerciseController.java`, `SubmissionController.java`, `GradeReport.java`, `CsvExport.java`, `GradeCalculator.java`.
+- `mvn test` passe (12/12).
+
+## Bilan
+- Fichiers modifiés :
+  - `src/main/resources/schema.sql`
+  - `src/main/java/hei/school/Exercise.java`
+  - `src/main/java/hei/school/ExerciseController.java`
+  - `src/main/java/hei/school/SubmissionController.java`
+  - `src/main/java/hei/school/GradeReport.java`
+  - `src/main/java/hei/school/CsvExport.java`
+  - `src/main/java/hei/school/GradeCalculator.java`
   - `JOURNAL_IA.md`
