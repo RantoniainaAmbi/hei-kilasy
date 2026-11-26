@@ -36,6 +36,32 @@ Ce qui est gardé :
   - `src/main/java/hei/school/CsvExport.java`
   - `src/test/java/hei/school/GradeCalculatorTest.java` (nouveau)
   - `JOURNAL_IA.md`
-## C2 — Notification SMS
-- Implémentation : SmsSender + LoggingSmsSender, bloc try/catch dans SubmissionController.grade.
-- Fichiers : SmsSender.java, LoggingSmsSender.java, SubmissionController.java, SubmissionControllerGradeNotificationTest.java.
+### Demande C2 — Notification SMS (simulée) à la publication d'une note
+Demande client : après la publication d'une note, envoyer un SMS simulé au numéro du profil de l'étudiant, en plus de l'e-mail. L'échec de l'envoi SMS ne doit pas empêcher la publication ni l'envoi de l'e-mail.
+
+Ce que l'IA propose :
+- Créer une interface `SmsSender` et une implémentation `@Component LoggingSmsSender` qui journalise `[SMS] <numéro> : <message>`.
+- Injecter `SmsSender` dans `SubmissionController` et appeler `send(...)` dans un `try/catch` après `mailSender.send(...)`.
+- Ignorer silencieusement les numéros null/vides, ne pas remonter l'exception.
+
+Ce qui est gardé :
+- `SmsSender.java` (nouveau) et `LoggingSmsSender.java` (nouveau).
+- `SubmissionController.grade` : bloc SMS best-effort après l'e-mail.
+- Le même `BigDecimal grade` pénalisé que l'e-mail, formaté avec virgule.
+- Pas de modification de `schema.sql` / `data.sql`.
+
+### Tests
+Ce que l'IA propose :
+- Test Mockito `SubmissionControllerGradeNotificationTest` avec `SmsSender` qui lève une exception.
+
+Ce qui est gardé :
+- `src/test/java/hei/school/SubmissionControllerGradeNotificationTest.java` : 2 tests (succès + panne) — `update` appelé, e-mail envoyé, SMS envoyé ; en panne, aucune exception ne remonte.
+- `mvn test` passe (12/12).
+
+## Bilan
+- Fichiers modifiés :
+  - `src/main/java/hei/school/SmsSender.java` (nouveau)
+  - `src/main/java/hei/school/LoggingSmsSender.java` (nouveau)
+  - `src/main/java/hei/school/SubmissionController.java`
+  - `src/test/java/hei/school/SubmissionControllerGradeNotificationTest.java` (nouveau)
+  - `JOURNAL_IA.md`
