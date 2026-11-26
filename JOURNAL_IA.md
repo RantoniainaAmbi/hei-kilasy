@@ -36,3 +36,6 @@ Ce qui est gardé :
   - `src/main/java/hei/school/CsvExport.java`
   - `src/test/java/hei/school/GradeCalculatorTest.java` (nouveau)
   - `JOURNAL_IA.md`
+## C2 — Notification SMS
+- Implémentation : SmsSender + LoggingSmsSender, bloc try/catch dans SubmissionController.grade.
+- Fichiers : SmsSender.java, LoggingSmsSender.java, SubmissionController.java, SubmissionControllerGradeNotificationTest.java.
