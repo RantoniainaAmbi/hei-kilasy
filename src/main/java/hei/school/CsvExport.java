@@ -38,7 +38,8 @@ public class CsvExport {
             if (row.get("raw_points") != null) {
                 BigDecimal raw = (BigDecimal) row.get("raw_points");
                 BigDecimal max = (BigDecimal) row.get("max_points");
-                LocalDate deadline = ((Date) row.get("deadline")).toLocalDate();
+                Object dl = row.get("deadline");
+                LocalDate deadline = dl == null ? null : ((Date) dl).toLocalDate();
                 LocalDateTime submittedAt = ((Timestamp) row.get("submitted_at")).toLocalDateTime();
                 BigDecimal grade = GradeCalculator.penalizedGrade(raw, max, deadline, submittedAt);
                 note = grade.toPlainString().replace('.', ',');
