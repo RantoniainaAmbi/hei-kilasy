@@ -1,0 +1,38 @@
+﻿# Journal IA — Kilasy
+
+Outil utilisé : Kilo (assistant IA), dans l'environnement de développement.
+
+
+## Échanges
+
+### Demande C1 — Pénalité de retard
+Demande client : les soumissions rendues après l'échéance perdent 10 % de la note par jour de retard entamé, plafond −50 %, note jamais négative, et note pénalisée identique dans la correction, le relevé et l'export CSV.
+
+Ce que l'IA propose :
+- Créer une classe utilitaire `GradeCalculator` (source unique de vérité) : `penalizedGrade(raw, max, deadline, submittedAt)` et `daysLate(...)`.
+- Calcul à la volée (pas de migration SQL), avec arrondi unique HALF_UP à 1 décimale et borne ≥ 0.
+- Faire pointer les 4 calculs existants vers cette fonction.
+
+Ce qui est gardé :
+- Les 4 remplacements (grade + e-mail, GET soumission, relevé, CSV) utilisent `GradeCalculator`.
+- `late` (booléen) et le reste du comportement inchangés.
+- Pas de modification de `schema.sql` / `data.sql`.
+
+### Tests
+Ce que l'IA propose :
+- Ajouter la dépendance `spring-boot-starter-test` (scope test) dans `pom.xml`.
+- Écrire des tests unitaires sur `GradeCalculator`, la source unique de vérité.
+
+Ce qui est gardé :
+- `src/test/java/hei/school/GradeCalculatorTest.java` : 10 tests couvrant à l'heure (16), 2 h → 1 jour (14,4), 3 jours (11,2), 8 jours → plafond (8,0), soumission le jour de l'échéance, note jamais négative, barème 10, arrondi HALF_UP et `daysLate`.
+- `mvn test` passe (10/10).
+
+## Bilan
+- Fichiers modifiés :
+  - `pom.xml` (dépendance de test)
+  - `src/main/java/hei/school/GradeCalculator.java` (nouveau)
+  - `src/main/java/hei/school/SubmissionController.java`
+  - `src/main/java/hei/school/GradeReport.java`
+  - `src/main/java/hei/school/CsvExport.java`
+  - `src/test/java/hei/school/GradeCalculatorTest.java` (nouveau)
+  - `JOURNAL_IA.md`
